@@ -10,7 +10,7 @@ pub fn parse(input: String) -> Map(Int, Map(Int, String)) {
   |> list.index_map(fn(row, i) { #(i, string.to_graphemes(row)) })
   |> map.from_list()
   |> map.map_values(fn(_, row) {
-    list.range(0, list.length(row))
+    int.range(to: 0, from: list.length(row), with: [], run: list.prepend)
     |> list.zip(row)
     |> map.from_list()
   })

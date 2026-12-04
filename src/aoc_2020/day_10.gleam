@@ -54,7 +54,10 @@ pub fn pt_2(input: List(Int)) -> Int {
   output
 }
 
-fn accumulate_jolts(options: Map(Int, Int), target_jolts: Int) -> Map(Int, Int) {
+fn accumulate_jolts(
+  options: Map(Int, Int),
+  target_jolts: Int,
+) -> Map(Int, Int) {
   map.insert(
     options,
     target_jolts,

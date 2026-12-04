@@ -4,7 +4,10 @@ import gleam/result
 import gleam/string
 
 // pair helpers
-pub fn pair_try_map(p: #(a, a), f: fn(a) -> Result(b, c)) -> Result(#(b, b), c) {
+pub fn pair_try_map(
+  p: #(a, a),
+  f: fn(a) -> Result(b, c),
+) -> Result(#(b, b), c) {
   use a <- result.try(f(p.0))
   use b <- result.try(f(p.1))
   Ok(#(a, b))

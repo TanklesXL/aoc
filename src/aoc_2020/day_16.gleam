@@ -41,7 +41,7 @@ pub fn pt_2(input: #(Rules, Ticket, List(Ticket))) -> Int {
 
   let lists_and_matches = only_valid_tickets(other_tickets, rules)
 
-  list.range(0, map.size(rules) - 1)
+  int.range(to: 0, from: map.size(rules) - 1, with: [], run: list.prepend)
   |> list.map(fn(c) { #(c, potential_column_names(lists_and_matches, c)) })
   |> list.sort(fn(a, b) { int.compare(set.size(a.1), set.size(b.1)) })
   |> most_constrained_variable(map.new())
